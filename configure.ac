@@ -1,7 +1,7 @@
 # $Id: configure.ac,v 1.18 2017/08/13 14:32:42 manu Exp $ 
 
-AC_PREREQ([2.63])
-AC_INIT([crudesaml], [1.10], [manu@netbsd.org])
+AC_PREREQ([2.71])
+AC_INIT([crudesaml],[1.11],[manu@netbsd.org])
 AC_CONFIG_SRCDIR([saml.c])
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_HEADERS([config.h])
@@ -11,7 +11,7 @@ AM_INIT_AUTOMAKE([foreign])
 # Checks for programs.
 AC_PROG_CC
 AC_PROG_INSTALL
-AC_PROG_LIBTOOL
+LT_INIT
 
 AC_ARG_WITH(pkg-config, [  --with-pkg-config=PATH set pkg-config metadata search path.],
             PKG_CONFIG_PATH="${withval}", PKG_CONFIG_PATH="")
@@ -52,6 +52,16 @@ AC_CHECK_HEADERS([string.h])
 # Checks for library functions.
 AC_FUNC_MALLOC
 
+# Check for linker flag
+AC_MSG_CHECKING([if linker accepts -z nodelete])
+saved_LDFLAGS="$LDFLAGS"
+LDFLAGS="$LDFLAGS -Wl,-z -Wl,nodelete -Werror"
+AC_LINK_IFELSE([AC_LANG_PROGRAM()], 
+	       [LDFLAGS_NODELETE="-Wl,-z -Wl,nodelete"; AC_MSG_RESULT([yes])],
+	       [AC_MSG_RESULT([no])])
+LDFLAGS="$saved_LDFLAGS"
+
+AC_SUBST([LDFLAGS_NODELETE])
 AC_SUBST([cyrus_sasl2_prefix])
 AC_SUBST([pam_prefix])
 AC_CONFIG_FILES([Makefile])
