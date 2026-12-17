@@ -11,7 +11,7 @@ libsaml_la_LDFLAGS = -module -no-undefined -version-info 2:0:2 -export-symbols-r
 securitylib_LTLIBRARIES = pam_saml.la
 pam_saml_la_SOURCES = pam_saml.c saml.c saml.h
 pam_saml_la_CFLAGS = -DNO_STATIC_MODULES
-pam_saml_la_LDFLAGS = -module -no-undefined -avoid-version -shared -export-symbols-regex '^_?pam_'
+pam_saml_la_LDFLAGS = -module @LDFLAGS_NODELETE@ -no-undefined -avoid-version -shared -export-symbols-regex '^_?pam_'
 
 man_MANS = pam_saml.5 cy2_saml.5
 EXTRA_DIST = $(man_MANS)
